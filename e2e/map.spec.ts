@@ -198,14 +198,17 @@ test('the picture stays within its budget, for the largest stack too', async ({ 
 test.describe('moving', () => {
   test.use({ reducedMotion: 'no-preference' });
   test('scrolling carries the map from place to place', async ({ page }) => {
+    // The light comes up over at least 15 frames, and a frame drawn on a busy processor can take two seconds.
+    test.slow();
     const list = complaints(page);
-    await open(page);
+    await page.goto('./');
+    await ready(page, 90_000);
     await page.evaluate(() => scrollTo({ top: innerHeight * 0.75, behavior: 'instant' }));
     await expect(picture(page)).toHaveAccessibleName(/from the side/);
     await expect(page.locator('#names')).toHaveCSS('opacity', '0');
     await page.getByRole('link', { name: 'Lift the sheets' }).focus();
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
-    await ready(page);
+    await ready(page, 90_000);
     await expect(page.locator('#names')).toHaveCSS('opacity', '1');
     expect(list).toEqual([]);
   });

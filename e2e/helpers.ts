@@ -10,8 +10,8 @@ export function complaints(page: Page): string[] {
   return list;
 }
 
-export async function ready(page: Page): Promise<void> {
-  await expect(page.locator('html')).toHaveAttribute('data-busy', 'no');
+export async function ready(page: Page, timeout?: number): Promise<void> {
+  await expect(page.locator('html')).toHaveAttribute('data-busy', 'no', { timeout });
 }
 
 export async function open(page: Page, query = ''): Promise<void> {
