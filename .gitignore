@@ -1,0 +1,11 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.env*
+.DS_Store
+
+# Notes of the tools used while designing
+/.impeccable/
+/PRODUCT.md

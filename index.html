@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tombolo: coastlines cut out of wood, sheet by sheet</title>
+    <meta
+      name="description"
+      content="Choose a piece of coast and see the exact sheets of wood that would be cut and stacked into a relief map. A portfolio project: the workshop is invented."
+    />
+    <meta name="theme-color" content="#17405e" />
+    <link rel="canonical" href="https://vovaddk.github.io/tombolo/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tombolo" />
+    <meta property="og:title" content="Every line here is the edge of a wooden sheet" />
+    <meta property="og:description" content="Choose a piece of invented coast, saw it open and lift its sheets apart. A portfolio project." />
+    <meta property="og:url" content="https://vovaddk.github.io/tombolo/" />
+    <meta property="og:image" content="https://vovaddk.github.io/tombolo/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A wooden relief map of a coast from straight above, with place names set on it as on a sea chart" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Tombolo",
+        "url": "https://vovaddk.github.io/tombolo/",
+        "description": "Landing page of an invented workshop that cuts coasts into layered wooden relief maps.",
+        "inLanguage": "en-GB"
+      }
+    </script>
+    <link rel="preload" href="/above.svg" as="image" type="image/svg+xml" fetchpriority="high" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#coast">Skip to choosing a coast</a>
+    <main id="main">
+      <canvas id="model" role="img" aria-label="The wooden map" hidden></canvas>
+      <section class="place top" id="top" aria-labelledby="say">
+        <img class="poster" src="/above.svg" width="1000" height="1000" alt="" fetchpriority="high" />
+        <svg class="soundings" id="soundings" aria-hidden="true"></svg>
+        <div class="say" id="say-box" style="--x: 0.5003; --y: 0.615; --p: 0.2959; --q: 0.7494">
+          <h1 id="say">Tombolo makes relief maps of coasts. Every line here is the edge of a wooden sheet.</h1>
+          <p>Follow a name, or scroll.</p>
+        </div>
+        <nav class="names" id="names" aria-label="Places on the map">
+          <a href="#coast" class="peak" style="--x: 0.7565; --y: 0.2778; --p: 0.4847; --q: 0.1291">Choose a coast</a>
+          <a href="#lost" class="wet along" style="--x: 0.2088; --y: 0.7095; --p: 0.3485; --q: 0.6788; --slope: -57deg; --slope-tall: -40deg"
+            >What the steps leave out</a
+          >
+          <a href="#lift" style="--x: 0.4329; --y: 0.4936; --p: 0.4577; --q: 0.2235">Lift the sheets</a>
+          <a href="#cut" style="--x: 0.6082; --y: 0.3588; --p: 0.4712; --q: 0.0348">How it is cut</a>
+          <a href="#cost" style="--x: 0.6756; --y: 0.4397; --p: 0.4981; --q: 0.3584">What it costs</a>
+          <a href="#ask" class="wet" style="--x: 0.8374; --y: 0.6959; --p: 0.3094; --q: 0.0348">Order</a>
+        </nav>
+      </section>
+
+      <section class="place coast" id="coast" aria-labelledby="coast-title">
+        <a class="home" href="#top">Whole map</a>
+        <div class="view"></div>
+        <div class="choose">
+          <h2 id="coast-title">Choose a coast</h2>
+          <fieldset class="coasts" id="coasts" data-js>
+            <legend class="quiet">Coast</legend>
+          </fieldset>
+        </div>
+        <div class="told">
+          <p class="about" id="about">An island tied to the shore by a bar of sand. That bar is a tombolo.</p>
+          <form class="legend" id="settings" aria-label="Settings of the map" data-js>
+            <div class="sign">
+              <svg data-sign="scale" viewBox="0 0 92 36" aria-hidden="true"></svg>
+              <label for="scale">Scale</label>
+              <select id="scale"></select>
+            </div>
+            <div class="sign">
+              <svg data-sign="step" viewBox="0 0 92 36" aria-hidden="true"></svg>
+              <label for="step">New sheet every</label>
+              <select id="step"></select>
+            </div>
+            <div class="sign">
+              <svg data-sign="thickness" viewBox="0 0 92 36" aria-hidden="true"></svg>
+              <label for="thickness">Sheet thickness</label>
+              <select id="thickness"></select>
+            </div>
+            <div class="sign">
+              <svg data-sign="woods" viewBox="0 0 92 36" aria-hidden="true"></svg>
+              <label for="woods">Wood</label>
+              <select id="woods"></select>
+            </div>
+            <div class="sign">
+              <svg data-sign="sea" viewBox="0 0 92 36" aria-hidden="true"></svg>
+              <label for="sea">Sea floor</label>
+              <select id="sea"></select>
+            </div>
+            <div class="sign">
+              <svg data-sign="least" viewBox="0 0 92 36" aria-hidden="true"></svg>
+              <label for="least">Smallest piece kept</label>
+              <select id="least"></select>
+            </div>
+          </form>
+          <p class="outcome">
+            This map is <span data-v="side">312</span> mm square, <span data-v="height">40</span> mm high and <span data-v="sheets">10</span> sheets deep.
+            <strong id="steepness">2.5 times as steep as the ground</strong>.
+            <span id="advice">A good range. People remember hills as steeper than they are, so this tends to look right.</span>
+            <span id="step-note" hidden></span>
+          </p>
+        </div>
+        <div class="inset" data-js>
+          <div class="chart" id="chart">
+            <canvas role="img" aria-label="Chart of the whole coast with contour lines every 50 metres"></canvas>
+            <button type="button" class="window" id="window" aria-describedby="window-help">
+              <span class="corner" id="corner"></span>
+            </button>
+          </div>
+          <label class="ground" for="ground">Ground: <output id="ground-out" for="ground">7.8 km across</output></label>
+          <input type="range" id="ground" min="3" max="14" step="0.1" value="7.8" />
+          <p class="note" id="window-help">Drag the frame and the map is cut again. Arrow keys move it, <kbd>+</kbd> and <kbd>−</kbd> resize it.</p>
+        </div>
+      </section>
+
+      <section class="place lost" id="lost" aria-labelledby="lost-title">
+        <a class="home" href="#top">Whole map</a>
+        <div class="summit">
+          <h2 id="lost-title">What the steps leave out</h2>
+          <p>
+            The saw starts in the highest hill and cuts from west to east. The white line is the real ground. Wood follows it in steps of
+            <span data-v="step">40</span> m and never rises above it, so every hill loses its top.
+          </p>
+        </div>
+        <div class="view"></div>
+        <div class="mark" id="mark" hidden>
+          <svg aria-hidden="true">
+            <path class="casing" />
+            <path />
+          </svg>
+          <p><b id="mark-value">43 m</b> missing</p>
+        </div>
+        <div class="saw">
+          <div data-js>
+            <label for="slice">Move the saw: <output id="slice-out" for="slice"></output></label>
+            <input type="range" id="slice" min="0" max="100" step="1" value="44" />
+          </div>
+          <p>
+            Everything pale is lost: <span data-v="lostMean">18</span> m of height on average.
+            <span id="rocks"><span data-v="scraps">7</span> islets and hilltops are too small to cut at all.</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="place lift" id="lift" aria-labelledby="lift-title">
+        <a class="home" href="#top">Whole map</a>
+        <div class="view">
+          <noscript><img src="/lifted.svg" width="455" height="560" alt="The sheets of the map lifted apart" /></noscript>
+        </div>
+        <div class="heights" id="heights" role="group" aria-label="Sheets by height in metres"></div>
+        <div class="loose">
+          <h2 id="lift-title"><span data-v="sheets">10</span> sheets, lifted</h2>
+          <p id="sheet-note">The number beside a sheet is the height in metres where its edge runs.</p>
+          <div class="turners" data-js>
+            <button type="button" id="turn-left">Turn left</button>
+            <button type="button" id="turn-right">Turn right</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="place cut" id="cut" aria-labelledby="cut-title">
+        <a class="home" href="#top">Whole map</a>
+        <div class="view"></div>
+        <div class="bench">
+          <h2 id="cut-title">The same sheets, laid flat for the laser</h2>
+          <p>
+            <span data-v="pieces">18</span> pieces on <span data-v="woodLine">7 boards 4 mm thick</span>. The laser follows <span data-v="cut">10</span> m of
+            line in about <span data-v="machine">46 minutes</span> and lightly marks where the next sheet will sit.
+          </p>
+          <p>
+            <span data-v="used">17</span>% of the wood ends up in the map, because coasts are a poor shape to pack. Gluing, sanding and oiling by hand takes
+            about <span data-v="hand">3 hours</span>.
+          </p>
+          <div class="file" data-js>
+            <label
+              >Boards of
+              <select id="stock"></select
+            ></label>
+            <label class="tick"><input type="checkbox" id="grain" /> Grain always one way</label>
+            <button class="act" type="button" id="download">Download the cutting file</button>
+            <p class="note">An SVG in millimetres. Cuts are red, marks are blue.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="place order" id="order" aria-labelledby="order-title">
+        <a class="home" href="#top">Whole map</a>
+        <div class="view"></div>
+        <div class="block">
+          <header>
+            <h2 id="order-title" data-v="name">Orrin Isle</h2>
+            <p>
+              Relief map in wood, <span data-v="woods">birch to walnut</span>.<br />
+              Scale 1:<span data-v="scale">25 000</span>. A sheet for every <span data-v="step">40</span> m.
+            </p>
+            <svg class="bar" id="bar" viewBox="0 0 320 34" role="img" aria-label="Scale bar"></svg>
+          </header>
+          <ol class="key" id="key" aria-label="Sheets, from the deepest to the highest, metres"></ol>
+          <div class="cost" id="cost">
+            <h3>What it costs</h3>
+            <p>
+              <strong>About £<span data-v="total">292</span></strong> for <span data-v="side">312</span> by <span data-v="side">312</span> mm, weighing
+              <span data-v="weight">0.8</span> kg. That is £<span data-v="wood">118</span> of wood, £<span data-v="laser">29</span> of laser time, £<span
+                data-v="handPrice"
+                >100</span
+              >
+              of handwork and £<span data-v="drawing">45</span> for drawing and checking. The rates are invented. The amounts are calculated.
+            </p>
+          </div>
+          <div class="ask" id="ask">
+            <form id="enquiry" novalidate>
+              <h3>Order this map</h3>
+              <div class="errors" id="errors" tabindex="-1" hidden>
+                <h4>Something is missing</h4>
+                <ul></ul>
+              </div>
+              <div class="row">
+                <label for="name">Drawn for</label>
+                <input id="name" name="name" autocomplete="name" required maxlength="80" placeholder="Your name" />
+                <p class="error" id="name-error"></p>
+              </div>
+              <div class="row">
+                <label for="email">Reply to</label>
+                <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="Your email" />
+                <p class="error" id="email-error"></p>
+              </div>
+              <fieldset class="row what">
+                <legend>Ground</legend>
+                <label><input type="radio" name="what" value="this" checked /> This invented coast</label>
+                <label><input type="radio" name="what" value="real" /> A real place, with these settings</label>
+              </fieldset>
+              <div class="row" id="place-row">
+                <label for="place">Which place</label>
+                <p class="help" id="place-help">A name on the map, or two coordinates.</p>
+                <input id="place" name="place" maxlength="120" aria-describedby="place-help" />
+                <p class="error" id="place-error"></p>
+              </div>
+              <div class="row">
+                <label for="date">Needed by, if there is a day</label>
+                <p class="help" id="date-help">We need at least three weeks.</p>
+                <input id="date" name="date" type="date" aria-describedby="date-help" />
+                <p class="error" id="date-error"></p>
+              </div>
+              <div class="row wide">
+                <label for="message">Remarks, if any</label>
+                <textarea id="message" name="message" rows="2" maxlength="1000"></textarea>
+              </div>
+              <div class="wide send">
+                <button class="act" type="submit">Order this map</button>
+                <p class="help">This page is a demonstration. The form checks your answers and sends nothing.</p>
+              </div>
+            </form>
+            <div class="done" id="done" tabindex="-1" hidden>
+              <h3>Nothing was sent</h3>
+              <p id="done-text"></p>
+              <pre id="spec" tabindex="0" aria-label="Specification of the map"></pre>
+              <button class="act" type="button" id="copy">Copy the specification</button>
+              <button class="plain" type="button" id="again">Back to the form</button>
+            </div>
+          </div>
+          <div class="cautions">
+            <p><b>Caution.</b> Not to be used for navigation. Pieces under <span data-v="least">50</span> mm² are left off.</p>
+            <p>Contours cannot draw an overhang or a sea arch. Wood widens a little in damp air, so hang the map away from radiators and bathrooms.</p>
+            <p>
+              A tombolo is a bar of sand that joins an island to the shore. This workshop, its coasts and its prices are invented for a portfolio; the geometry
+              is real.
+              <a href="https://github.com/vovaddk/tombolo">Source code on GitHub</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <p class="quiet" id="news" role="status"></p>
+    <noscript
+      ><style>
+        [data-js],
+        .home {
+          display: none !important;
+        }
+      </style></noscript
+    >
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
